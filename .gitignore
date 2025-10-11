@@ -1,0 +1,14 @@
+# Ignore compiled files and build outputs
+target/
+*.class
+
+# Ignore Maven wrapper and settings
+.mvn/
+mvnw
+mvnw.cmd
+
+# Ignore IDE/project settings
+*.iml
+*.log
+.idea/
+.vscode/

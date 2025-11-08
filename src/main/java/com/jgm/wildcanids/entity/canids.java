@@ -5,7 +5,6 @@ import java.time.LocalDate;
 
 @Entity
 @Table(name = "canids")
-
 public class canids {
 
     @Id
@@ -23,31 +22,34 @@ public class canids {
 
     private LocalDate activeDate;
 
+    private String image;
+
     public canids() {}
 
-    public canids(String name, String description, String species, String habitat, LocalDate activeDate) {
+    public canids(String name, String description, String species, LocalDate activeDate, String image) {
         this.name = name;
         this.description = description;
         this.species = species;
         this.activeDate = activeDate;
+        this.image = image;
     }
-    
-    public Long getAnimalId() {
-        return animalId;
-    }
-    public void setAnimalId(Long animalId){ this.animalId = animalId;}
 
-    public String getName() { return name;}
-    public void setName(String name) { this.name = name;}
+    // Getters and Setters
+    public Long getAnimalId() { return animalId; }
+    public void setAnimalId(Long animalId) { this.animalId = animalId; }
 
-    public String getDescription() { return description;}
-    public void setDescription(String description) { this.description = description;}
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
 
-    public String getSpecies() { return species;}
-    public void setSpecies(String species) { this.species = species;}
+    public String getDescription() { return description; }
+    public void setDescription(String description) { this.description = description; }
 
-    public LocalDate getActiveDate() { return activeDate;}
-    public void setActiveDate(LocalDate activeDate) { 
-        this.activeDate = activeDate; 
-    }
+    public String getSpecies() { return species; }
+    public void setSpecies(String species) { this.species = species; }
+
+    public LocalDate getActiveDate() { return activeDate; }
+    public void setActiveDate(LocalDate activeDate) { this.activeDate = activeDate; }
+
+    public String getImage() { return image; }
+    public void setImage(String image) { this.image = image; }
 }

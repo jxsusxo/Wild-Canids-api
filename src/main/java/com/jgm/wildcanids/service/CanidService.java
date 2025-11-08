@@ -30,9 +30,14 @@ public class CanidService {
     public Optional<canids> update(Long id, canids updated) {
         return repo.findById(id).map(existing -> {
             existing.setName(updated.getName());
-            existing.setDescription(updated.getDescription());
             existing.setSpecies(updated.getSpecies());
-            existing.setActiveDate(updated.getActiveDate());
+            existing.setDescription(updated.getDescription());
+
+            // Only update image if provided
+            if (updated.getImage() != null && !updated.getImage().trim().isEmpty()) {
+                existing.setImage(updated.getImage());
+            }
+
             return repo.save(existing);
         });
     }

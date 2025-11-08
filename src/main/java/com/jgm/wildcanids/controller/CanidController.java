@@ -2,11 +2,11 @@ package com.jgm.wildcanids.controller;
 
 import com.jgm.wildcanids.entity.canids;
 import com.jgm.wildcanids.service.CanidService;
-import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
-import java.util.List;
 
-@RestController
+@Controller
 @RequestMapping("/canids")
 public class CanidController {
 
@@ -18,48 +18,50 @@ public class CanidController {
 
     // Get all canids
     @GetMapping
-    public List<canids> getAll() {
-        return service.getAll();
+    public String getAll(Model model) {
+        model.addAttribute("canidList", service.getAll());
+        return "canid-list";
     }
 
     // Get one canid by ID
     @GetMapping("/{id}")
-    public ResponseEntity<canids> getById(@PathVariable Long id) {
-        return service.getById(id)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+    public String getById(@PathVariable Long id, Model model) {
+        model.addAttribute("canid", service.getById(id).orElse(null));
+        return "canid-details";
+    }
+
+    // Show the form to create a new canid
+    @GetMapping("/new")
+    public String showCreateForm(Model model) {
+        model.addAttribute("canid", new canids());
+        return "canid-create";
     }
 
     // Add new canid
-    @PostMapping
-    public ResponseEntity<canids> create(@RequestBody canids canid) {
-        return ResponseEntity.ok(service.create(canid));
+    @PostMapping("/new")
+    public String create(@ModelAttribute("canid") canids canid) {
+        service.create(canid);
+        return "redirect:/canids";
+    }
+
+    // Show update form
+    @GetMapping("/update/{id}")
+    public String showUpdateForm(@PathVariable Long id, Model model) {
+        model.addAttribute("canid", service.getById(id).orElse(null));
+        return "canid-update";
     }
 
     // Update existing canid
-    @PutMapping("/{id}")
-    public ResponseEntity<canids> update(@PathVariable Long id, @RequestBody canids updated) {
-        return service.update(id, updated)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+    @PostMapping("/update")
+    public String update(@ModelAttribute("canid") canids updated) {
+        service.update(updated.getAnimalId(), updated);
+        return "redirect:/canids";
     }
 
     // Delete canid
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable Long id) {
+    @GetMapping("/delete/{id}")
+    public String delete(@PathVariable Long id) {
         service.delete(id);
-        return ResponseEntity.noContent().build();
-    }
-
-    // Filter by species
-    @GetMapping("/species/{species}")
-    public List<canids> findBySpecies(@PathVariable String species) {
-        return service.findBySpecies(species);
-    }
-
-    // Search by name substring
-    @GetMapping("/search")
-    public List<canids> searchByName(@RequestParam("name") String name) {
-        return service.searchByName(name);
+        return "redirect:/canids";
     }
 }
